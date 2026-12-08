@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destiny Classic | Preserving the past. Driving the future.</title>
+<meta name="description" content="Destiny Classic is an independent automotive house in Belgium, inspired by British heritage, classic sports cars and craftsmanship. Est. 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Destiny Classic">
+<meta property="og:description" content="Preserving the past. Driving the future. Est. 2026, Belgium.">
+<!-- REPLACE: absolute URL of a 1200x630 share image -->
+<meta property="og:image" content="assets/images/og-image.jpg">
+<meta name="theme-color" content="#10291D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --green:#10291D;--black:#101010;--ivory:#F3EFE4;--gold:#B49A67;
+  --forest:#263D30;--beige:#D8D0BF;--stone:#77766F;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1200px;--pad:clamp(1.25rem,4vw,3rem);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 1rem/1.7 var(--sans);color:var(--ivory);background:var(--green);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:var(--gold);color:var(--black);padding:.5rem 1rem}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* Logo placeholder — replace with the supplied logo image */
+.logo-slot{font:600 1.35rem/1 var(--serif);letter-spacing:.04em;text-decoration:none;color:var(--ivory)}
+.logo-slot--lg{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1rem}
+
+/* ===== Header ===== */
+.header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.header.is-solid{background:rgba(16,41,29,.96);border-color:rgba(180,154,103,.25)}
+.header__in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav{display:flex;gap:2rem}
+.nav a{text-decoration:none;font-size:.85rem;letter-spacing:.04em;color:var(--beige);transition:color .3s}
+.nav a:hover{color:var(--gold)}
+.nav__cta{border:1px solid var(--gold);padding:.45rem 1rem;color:var(--ivory)!important}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:1px;background:var(--ivory);margin:7px auto;transition:transform .3s}
+.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--green);padding:1rem var(--pad) 2rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;border-bottom:1px solid var(--forest)}
+  .nav.is-open{transform:none;visibility:visible}
+  .nav a{padding:1rem 0;font-size:1rem;border-bottom:1px solid var(--forest)}
+  .nav__cta{border:0;padding:1rem 0}
+}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(5rem,12vh,9rem)}
+/* REPLACE: background:url(../assets/images/hero.jpg) center/cover */
+.hero__media{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,var(--forest),var(--green) 55%,var(--black))}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,16,.35),rgba(16,16,16,.75))}
+.hero__body{position:relative;width:100%}
+.hero__est{font-size:.8rem;letter-spacing:.2em;color:var(--gold);margin-bottom:1.5rem}
+.hero__title{font:400 clamp(2.8rem,8.5vw,7rem)/.95 var(--serif);margin-bottom:2.5rem;max-width:14ch}
+.scroll{position:absolute;bottom:2rem;left:50%;width:1px;height:56px;background:rgba(243,239,228,.25);overflow:hidden}
+.scroll span{position:absolute;inset:0;background:var(--gold);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;min-height:48px;padding:.9rem 2rem;font:500 .85rem var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:background .3s,color .3s}
+.btn--gold{background:var(--gold);color:var(--black)}
+.btn--gold:hover{background:transparent;color:var(--gold)}
+.link-gold{color:var(--gold);text-underline-offset:4px}
+
+/* ===== Sections ===== */
+.sec{padding:clamp(4.5rem,11vw,8rem) 0}
+.sec--ivory{background:var(--ivory);color:var(--black)}
+.sec--green{background:var(--forest)}
+.sec--black{background:var(--black)}
+.h2{font:400 clamp(2.2rem,5vw,3.6rem)/1.05 var(--serif)}
+.head{display:grid;gap:1rem;margin-bottom:3rem;max-width:40rem}
+.head p{color:var(--beige)}
+.split{display:grid;gap:2.5rem}
+@media (min-width:860px){.split{grid-template-columns:5fr 7fr;gap:5rem}}
+.prose p{margin-bottom:1.2rem;max-width:60ch}
+.sec--ivory .prose p{color:#3a3a36}
+.sec--ivory .prose .motto{font:italic 400 1.6rem var(--serif);color:var(--green)}
+.partner-slot{border:1px dashed var(--stone);padding:2.5rem;text-align:center;color:var(--stone);font-size:.85rem}
+
+/* ===== Grid & cards ===== */
+.grid{display:grid;gap:1.5rem}
+@media (min-width:640px){.grid--2,.grid--3{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.grid--3{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid rgba(180,154,103,.25);display:flex;flex-direction:column}
+.card__img{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--forest),var(--black))}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .card__img img{transform:scale(1.04)}
+.card__ph{display:grid;place-items:center;height:100%;color:var(--stone);font-size:.75rem}
+.card__body{padding:1.5rem;display:grid;gap:.6rem;flex:1;align-content:start}
+.card__body h3{font:400 1.7rem/1.1 var(--serif)}
+.card__meta{font-size:.8rem;color:var(--gold)}
+.card__body p{font-size:.92rem;color:var(--beige)}
+.card button,.card a.more{justify-self:start;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:500 .85rem var(--sans);padding:.4rem 0;cursor:pointer;text-decoration:none;min-height:44px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.85rem;margin-top:.5rem}
+.specs dt{color:var(--stone)}
+
+/* ===== Form ===== */
+.form{display:grid;gap:1.2rem}
+.form label{display:grid;gap:.4rem;font-size:.8rem;color:var(--beige)}
+.form input,.form textarea{font:inherit;font-size:1rem;color:var(--ivory);background:transparent;border:0;border-bottom:1px solid var(--stone);padding:.6rem 0;min-height:44px}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--gold)}
+.form [aria-invalid=true]{border-color:#c9725f}
+.form__msg{font-size:.85rem;color:var(--gold)}
+
+/* ===== Footer ===== */
+.footer{background:var(--black);border-top:1px solid var(--forest);padding:3.5rem 0 1.5rem;font-size:.85rem}
+.footer__in{display:grid;gap:2rem}
+@media (min-width:760px){.footer__in{grid-template-columns:2fr 1fr 1fr}}
+.footer a{display:block;text-decoration:none;color:var(--beige);padding:.3rem 0}
+.footer a:hover{color:var(--gold)}
+.footer__tag{font:italic 1.15rem var(--serif);margin-top:.6rem}
+.footer__est{color:var(--gold);font-size:.75rem;letter-spacing:.2em}
+.footer__copy{margin-top:2.5rem;color:var(--stone);font-size:.75rem}
+
+/* ===== Modal ===== */
+.modal{max-width:min(720px,92vw);width:100%;border:1px solid var(--gold);background:var(--green);color:var(--ivory);padding:2rem}
+.modal::backdrop{background:rgba(16,16,16,.8)}
+.modal__x{position:absolute;top:.5rem;right:.75rem;background:none;border:0;color:var(--ivory);font-size:2rem;cursor:pointer;width:44px;height:44px}
+.modal h3{font:400 2rem var(--serif);margin-bottom:1rem}
+.ba{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1rem 0}
+.ba figcaption{font-size:.75rem;color:var(--gold);margin-top:.4rem}
+
+/* ===== Reveal ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <!-- REPLACE: <img src="assets/logo/destiny-classic-logo.svg" alt="Destiny Classic" width="160" height="40"> -->
+    <a href="#home" class="logo-slot" aria-label="Destiny Classic, home">Destiny Classic</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">Story</a><a href="#expertise">Expertise</a><a href="#cars">Cars</a><a href="#projects">Projects</a><a href="#partners">Partners</a><a href="#contact" class="nav__cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO — REPLACE the .hero__media background in style.css with assets/images/hero.jpg -->
+<section class="hero" id="home">
+  <div class="hero__media" role="img" aria-label="Classic sports car (photo to be supplied)"></div>
+  <div class="wrap hero__body">
+    <div class="logo-slot logo-slot--lg">Destiny Classic</div>
+    <p class="hero__est">Est. 2026, Belgium</p>
+    <h1 class="hero__title">Preserving the past.<br>Driving the future.</h1>
+    <a href="#about" class="btn btn--gold">Discover Destiny Classic</a>
+  </div>
+  <a href="#about" class="scroll" aria-label="Scroll to the story"><span></span></a>
+</section>
+
+<section class="sec sec--ivory" id="about">
+  <div class="wrap split reveal">
+    <h2 class="h2">The Story Behind Destiny</h2>
+    <div class="prose">
+      <p>Destiny Classic was founded in Belgium in 2026 out of a love for the lightweight, open-top sports car, and for the British roadsters that shaped it.</p>
+      <p>It began with the Mazda MX-5: a car that kept the spirit of the classic British two-seater alive and made it dependable. [EDIT: describe the first MX-5 and how it led to Destiny Classic.]</p>
+      <p>[EDIT: founder story, values and ambitions, in your own words.]</p>
+      <p class="motto">Passion. Precision. Preservation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="expertise">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="h2">Our Expertise</h2><p>Areas we are developing. Ask us what is available today.</p></div>
+    <div class="grid grid--3" id="services"><!-- Rendered from SERVICES in js/main.js --></div>
+  </div>
+</section>
+
+<section class="sec sec--green" id="cars">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="h2">Our Cars</h2><p>The two roadsters where Destiny Classic began.</p></div>
+    <div class="grid grid--2" id="carGrid"><!-- Rendered from CARS in js/main.js --></div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="h2">Our Projects</h2><p>Select a project to compare before and after.</p></div>
+    <div class="grid grid--3" id="projectGrid"><!-- Rendered from PROJECTS in js/main.js --></div>
+  </div>
+</section>
+
+<section class="sec sec--ivory" id="partners">
+  <div class="wrap split reveal">
+    <h2 class="h2">Our Partners</h2>
+    <div class="prose">
+      <p>We work alongside people who share our respect for the MX-5 and its heritage.</p>
+      <!-- Miata Planet: insert the official logo ONLY with the authorised asset, and only once the collaboration is confirmed. -->
+      <div class="partner-slot">Partner space reserved</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--black" id="contact">
+  <div class="wrap split reveal">
+    <div>
+      <h2 class="h2">Contact</h2>
+      <p>Questions about a car, a project or a collaboration are welcome.</p>
+      <!-- REPLACE with the real Instagram handle -->
+      <a class="link-gold" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow us on Instagram</a>
+    </div>
+    <!-- NOTE: a static form cannot send email. Set data-endpoint to a backend or form service URL (e.g. Formspree) to enable sending. -->
+    <form class="form" id="form" novalidate data-endpoint="">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Subject<input name="subject" required></label>
+      <label>Message<textarea name="message" rows="5" required minlength="10"></textarea></label>
+      <button class="btn btn--gold" type="submit">Send message</button>
+      <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div><div class="logo-slot">Destiny Classic</div><p class="footer__tag">Preserving the past. Driving the future.</p><p class="footer__est">Est. 2026, Belgium</p></div>
+    <nav aria-label="Footer"><a href="#about">Story</a><a href="#expertise">Expertise</a><a href="#cars">Cars</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <!-- REPLACE legal links with real pages when written -->
+    <div><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="#legal" data-modal="legal">Legal notice</a><a href="#privacy" data-modal="privacy">Privacy</a></div>
+  </div>
+  <p class="wrap footer__copy">© <span id="year">2026</span> Destiny Classic</p>
+</footer>
+
+<dialog class="modal" id="modal"><button class="modal__x" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+<script>
+/* Destiny Classic — main.js (vanilla JS)
+   EDIT CONTENT HERE: set img to a path in assets/images/ (e.g. "assets/images/destiny.jpg").
+   Leave img empty to show a placeholder. */
+const SERVICES = [
+  { title: "Automotive Maintenance", text: "Routine care for classic and modern roadsters.", img: "" },
+  { title: "Mechanical Services", text: "Mechanical work carried out with patience and precision.", img: "" },
+  { title: "Restoration Projects", text: "Bringing original character back to tired cars.", img: "" },
+  { title: "Vehicle Preparation", text: "Preparing cars for the road, shows or sale.", img: "" },
+  { title: "Automotive Consulting", text: "Advice on buying, owning and preserving a classic.", img: "" }
+];
+const CARS = [
+  { name: "Destiny", model: "Mazda MX-5 NB", text: "[EDIT: the story of Destiny.]", img: "",
+    specs: { Year: "[EDIT]", Engine: "[EDIT]", Gearbox: "[EDIT]", Colour: "[EDIT]" } },
+  { name: "Liberty", model: "Mazda MX-5 NA", text: "[EDIT: the story of Liberty.]", img: "",
+    specs: { Year: "[EDIT]", Engine: "[EDIT]", Gearbox: "[EDIT]", Colour: "[EDIT]" } }
+];
+const PROJECTS = [
+  { title: "[Project title]", vehicle: "[Vehicle]", text: "[EDIT: what was done.]", img: "", before: "", after: "" },
+  { title: "[Project title]", vehicle: "[Vehicle]", text: "[EDIT: what was done.]", img: "", before: "", after: "" },
+  { title: "[Project title]", vehicle: "[Vehicle]", text: "[EDIT: what was done.]", img: "", before: "", after: "" }
+];
+const PAGES = {
+  legal: "<h3>Legal notice</h3><p>[EDIT: company name, address, VAT/BCE number, contact.]</p>",
+  privacy: "<h3>Privacy</h3><p>[EDIT: how contact form data is used and stored.]</p>"
+};
+
+const $ = (s, c = document) => c.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const media = (img, alt) => img
+  ? `<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" width="800" height="600">`
+  : `<span class="card__ph">Photo to come</span>`;
+
+/* Render cards */
+$("#services").innerHTML = SERVICES.map(s => `
+  <article class="card reveal"><div class="card__img">${media(s.img, s.title)}</div>
+  <div class="card__body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+  <a class="more" href="#contact" data-subject="${esc(s.title)}">Ask about this</a></div></article>`).join("");
+
+$("#carGrid").innerHTML = CARS.map((c, i) => `
+  <article class="card reveal"><div class="card__img">${media(c.img, c.name + ", " + c.model)}</div>
+  <div class="card__body"><h3>${esc(c.name)}</h3><p class="card__meta">${esc(c.model)}</p><p>${esc(c.text)}</p>
+  <button type="button" data-car="${i}">View specifications</button></div></article>`).join("");
+
+$("#projectGrid").innerHTML = PROJECTS.map((p, i) => `
+  <article class="card reveal"><div class="card__img">${media(p.img, p.title)}</div>
+  <div class="card__body"><h3>${esc(p.title)}</h3><p class="card__meta">${esc(p.vehicle)}</p><p>${esc(p.text)}</p>
+  <button type="button" data-project="${i}">See before and after</button></div></article>`).join("");
+
+/* Modal */
+const modal = $("#modal"), body = $("#modalBody");
+const open = html => { body.innerHTML = html; modal.showModal(); };
+$(".modal__x").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-car],[data-project],[data-modal],[data-subject]");
+  if (!t) return;
+  if (t.dataset.car) {
+    const c = CARS[t.dataset.car];
+    open(`<h3>${esc(c.name)}</h3><p class="card__meta">${esc(c.model)}</p><dl class="specs">${
+      Object.entries(c.specs).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`);
+  } else if (t.dataset.project) {
+    const p = PROJECTS[t.dataset.project];
+    open(`<h3>${esc(p.title)}</h3><p class="card__meta">${esc(p.vehicle)}</p>
+      <div class="ba"><figure><div class="card__img">${media(p.before, "Before")}</div><figcaption>Before</figcaption></figure>
+      <figure><div class="card__img">${media(p.after, "After")}</div><figcaption>After</figcaption></figure></div><p>${esc(p.text)}</p>`);
+  } else if (t.dataset.modal) {
+    e.preventDefault(); open(PAGES[t.dataset.modal]);
+  } else if (t.dataset.subject) {
+    $("#form").subject.value = "Enquiry: " + t.dataset.subject;
+  }
+});
+
+/* Header + mobile nav */
+const header = $("#header"), burger = $("#burger"), nav = $("#nav");
+const onScroll = () => header.classList.toggle("is-solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const setNav = o => { nav.classList.toggle("is-open", o); burger.setAttribute("aria-expanded", o);
+  burger.setAttribute("aria-label", o ? "Close menu" : "Open menu"); };
+burger.addEventListener("click", () => setNav(!nav.classList.contains("is-open")));
+nav.addEventListener("click", e => { if (e.target.tagName === "A") setNav(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setNav(false); });
+
+/* Scroll reveal */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-in"));
+
+/* Contact form: validation. Sending requires a backend/form service URL in data-endpoint. */
+const form = $("#form"), msg = $("#formMsg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  let ok = true;
+  [...form.elements].forEach(f => { if (!f.name) return;
+    const bad = !f.checkValidity(); f.setAttribute("aria-invalid", bad); if (bad && ok) { f.focus(); ok = false; } });
+  if (!ok) { msg.textContent = "Please complete every field with a valid email and a message of at least 10 characters."; return; }
+  const url = form.dataset.endpoint;
+  if (!url) { msg.textContent = "Form checked. Sending is not connected yet: add a form service URL to enable email delivery."; return; }
+  try {
+    const r = await fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!r.ok) throw 0;
+    form.reset(); msg.textContent = "Message sent. We will reply by email.";
+  } catch { msg.textContent = "The message could not be sent. Please try again or contact us on Instagram."; }
+});
+
+$("#year").textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
